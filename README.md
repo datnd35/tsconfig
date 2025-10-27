@@ -1,7 +1,7 @@
 
 # Lý thuyết
 
-### 🔹 Phần 1 – Cấu hình cơ bản
+### Phần 1 – Cấu hình cơ bản
 
 * **`esModuleInterop: true`**
   Giúp TypeScript và CommonJS (CJS) “hòa bình sống chung”. Nên luôn bật.
@@ -19,7 +19,7 @@
 * **`allowJs: true` / `resolveJsonModule: true`**
   Cho phép import file `.js` hoặc `.json` khi cần.
 
-### 🔹 Phần 2 – Strict Mode
+### Phần 2 – Strict Mode
 
 * **`strict: true`**
   Bắt buộc. Hầu hết các thư viện TypeScript đều giả định bạn bật strict.
@@ -28,9 +28,9 @@
 * **`noUncheckedIndexedAccess: true`** – tăng an toàn khi truy cập mảng/record.
 
 
-### 🔹 Phần 3 – Bạn có transpile bằng TypeScript không?
+### Phần 3 – Bạn có transpile bằng TypeScript không?
 
-#### ✅ Nếu CÓ dùng `tsc` để tạo JS output:
+#### Nếu CÓ dùng `tsc` để tạo JS output:
 
 ```json
 {
@@ -45,7 +45,7 @@
 * `outDir` → nơi lưu JS output (tránh để cạnh file `.ts`).
 * `sourceMap: true` → hỗ trợ debug.
 
-#### ✅ Nếu KHÔNG dùng TypeScript để transpile (ví dụ dùng `esbuild`, `vite`, `next`, `bun`, `tsx`):
+#### Nếu KHÔNG dùng TypeScript để transpile (ví dụ dùng `esbuild`, `vite`, `next`, `bun`, `tsx`):
 
 ```json
 {
@@ -60,7 +60,7 @@
 
 
 
-### 🔹 Phần 4 – Chạy ở môi trường nào?
+### Phần 4 – Chạy ở môi trường nào?
 
 * Nếu **code chạy trong DOM** →
   `lib: ["ES2022", "DOM", "DOM.Iterable"]`
@@ -68,14 +68,14 @@
   `lib: ["ES2022"]` (không nên có DOM typings như `window`, `document`).
 
 
-### 🔹 Phần 5 – Xây dựng library hoặc monorepo
+### Phần 5 – Xây dựng library hoặc monorepo
 
 * **`declaration: true`** → sinh file `.d.ts` khi build.
 * **`composite: true`** → bật incremental build trong monorepo.
 * **`declarationMap: true`** → khi “Go to Definition” sẽ nhảy tới source thật, không phải `.d.ts`.
 
 
-### 🔹 Tổng kết nhanh
+### Tổng kết nhanh
 
 | Mục tiêu               | Cấu hình chính                                                      |
 | ---------------------- | ------------------------------------------------------------------- |
@@ -84,7 +84,7 @@
 | Dự án monorepo/library | `declaration: true`, `declarationMap: true`, `composite: true`      |
 | Mọi trường hợp         | `strict: true`, `esModuleInterop: true`, `skipLibCheck: true`       |
 
-### 🔹 Ý chính cuối video
+### Ý chính cuối video
 
 * Phần lớn các dự án hiện đại (~90%) nên **chọn hướng “bundler + noEmit”** vì build sẽ do bundler như Vite, Webpack, hay Nx xử lý.
 * Cấu hình này bao phủ **80–90%** nhu cầu thực tế khi khởi tạo `tsconfig.json`.
